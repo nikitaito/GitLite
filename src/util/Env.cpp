@@ -1,41 +1,32 @@
 #include "gitlite/util/Env.hpp"
 
-#include <charconv>
 #include <cstdlib>
 #include <ctime>
-#include <string_view>
-#include <system_error>
 
 #include "gitlite/util/GitLiteError.hpp"
 
-namespace gitlite {
-
-std::int64_t Env::timestamp() {
-    const char* raw = std::getenv("MINIGIT_TIMESTAMP");
-    if (raw == nullptr) {
-        return static_cast<std::int64_t>(std::time(nullptr));
+long long Env::timestamp() {
+    const char* value = std::getenv("MINIGIT_TIMESTAMP");
+    if (value == nullptr) {
+        return std::time(nullptr);
     }
 
-    const std::string_view text(raw);
-    std::int64_t value = 0;
-    const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
-    if (error != std::errc() || end != text.data() + text.size() || value < 0) {
-        throw GitLiteError("invalid MINIGIT_TIMESTAMP: expected non-negative Unix seconds");
+    std::string text = value;
+    if (text.empty() || text.size() > 18 || text.find_first_not_of("0123456789") != std::string::npos) {
+        throw GitLiteError("invalid MINIGIT_TIMESTAMP");
     }
-    return value;
+    return std::stoll(text);
 }
 
 std::string Env::author() {
-    const char* raw = std::getenv("MINIGIT_AUTHOR");
-    if (raw == nullptr || *raw == '\0') {
+    const char* value = std::getenv("MINIGIT_AUTHOR");
+    if (value == nullptr || std::string(value).empty()) {
         return "unknown";
     }
-    std::string name(raw);
-    // A newline would corrupt the line-based commit serialization.
+
+    std::string name = value;
     if (name.find_first_of("\r\n") != std::string::npos) {
-        throw GitLiteError("invalid MINIGIT_AUTHOR: must be a single line");
+        throw GitLiteError("invalid MINIGIT_AUTHOR");
     }
     return name;
 }
-
-}  // namespace gitlite

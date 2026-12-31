@@ -1,15 +1,12 @@
-#pragma once
-#include <cstdint>
-#include <string>
+#ifndef ENV_HPP
+#define ENV_HPP
 
-namespace gitlite {
+#include <string>
 
 class Env {
 public:
-    // MINIGIT_TIMESTAMP (Unix seconds) if set, otherwise the current time.
-    static std::int64_t timestamp();
-    // MINIGIT_AUTHOR if set and not empty, otherwise "unknown".
+    static long long timestamp();
     static std::string author();
 };
 
-}  // namespace gitlite
+#endif
