@@ -1,4 +1,3 @@
-#
 #ifndef OBJECTTYPE_H
 #define OBJECTTYPE_H
 
