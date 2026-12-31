@@ -10,6 +10,9 @@ list(REMOVE_ITEM LIB_SOURCES ${CMAKE_SOURCE_DIR}/src/main.cpp)
 add_library(gitlite_lib ${LIB_SOURCES})
 target_include_directories(gitlite_lib PUBLIC include)
 
+find_package(OpenSSL REQUIRED)
+target_link_libraries(gitlite_lib PUBLIC OpenSSL::Crypto)
+
 add_executable(gitlite src/main.cpp)
 target_link_libraries(gitlite PRIVATE gitlite_lib)
 
