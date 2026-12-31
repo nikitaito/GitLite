@@ -1,46 +1,33 @@
 #include "gitlite/cli/CommandDispatcher.hpp"
 
-#include <exception>
-#include <utility>
+#include <iostream>
 
 #include "gitlite/util/GitLiteError.hpp"
 
-namespace gitlite {
-
-void CommandDispatcher::add(const std::string& name, Handler handler) {
-    handlers_[name] = std::move(handler);
+void CommandDispatcher::add(const std::string& name, const Handler& handler) {
+    handlers[name] = handler;
 }
 
-int CommandDispatcher::run(const std::vector<std::string>& args, std::ostream& err) const {
-    if (args.empty()) {
-        printUsage(err);
+int CommandDispatcher::run(const std::vector<std::string>& input) const {
+    if (input.empty()) {
+        std::cerr << "usage: gitlite <command> [args]\n";
         return 1;
     }
 
-    const auto found = handlers_.find(args.front());
-    if (found == handlers_.end()) {
-        err << "error: unknown command: " << args.front() << '\n';
-        printUsage(err);
+    auto found = handlers.find(input[0]);
+    if (found == handlers.end()) {
+        std::cerr << "error: unknown command: " << input[0] << "\n";
         return 1;
     }
 
     try {
-        return found->second({args.begin() + 1, args.end()});
+        std::vector<std::string> args(input.begin() + 1, input.end());
+        return found->second(args);
     } catch (const GitLiteError& error) {
-        err << "error: " << error.what() << '\n';
+        std::cerr << "error: " << error.what() << "\n";
         return 1;
     } catch (const std::exception& error) {
-        err << "fatal: " << error.what() << '\n';
+        std::cerr << "fatal: " << error.what() << "\n";
         return 2;
     }
 }
-
-void CommandDispatcher::printUsage(std::ostream& err) const {
-    err << "usage: gitlite <command> [args]\ncommands:";
-    for (const auto& entry : handlers_) {
-        err << ' ' << entry.first;
-    }
-    err << '\n';
-}
-
-}  // namespace gitlite
