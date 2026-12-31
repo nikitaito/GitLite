@@ -1,22 +1,20 @@
-#pragma once
+#ifndef ARGS_HPP
+#define ARGS_HPP
+
 #include <map>
 #include <set>
 #include <string>
 #include <vector>
 
-namespace gitlite {
-
-// Parsed command-line arguments of a single command.
 struct Args {
-    std::set<std::string> flags;                 // e.g. "--force"
-    std::map<std::string, std::string> options;  // e.g. "-m" -> "msg", "--order" -> "date"
+    std::set<std::string> flags;
+    std::map<std::string, std::string> options;
     std::vector<std::string> positionals;
-    std::vector<std::string> paths;              // everything after "--"
+    std::vector<std::string> paths;
 
-    // Accepts "-m value" and "--order=value". Throws GitLiteError on bad input.
-    static Args parse(const std::vector<std::string>& raw,
-                      const std::set<std::string>& allowedFlags = {},
-                      const std::set<std::string>& valueOptions = {});
+    static Args parse(const std::vector<std::string>&,
+                      const std::set<std::string>& = {},
+                      const std::set<std::string>& = {});
 };
 
-}  // namespace gitlite
+#endif
