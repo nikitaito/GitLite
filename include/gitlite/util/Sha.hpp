@@ -1,13 +1,11 @@
-#pragma once
-#include <string>
-#include <string_view>
+#ifndef SHA_HPP
+#define SHA_HPP
 
-namespace gitlite {
+#include <string>
 
 class Sha {
 public:
-    // SHA-256 of the raw bytes, as 64 lowercase hex characters.
-    static std::string hex(std::string_view data);
+    static std::string hex(const std::string&);
 };
 
-}  // namespace gitlite
+#endif
