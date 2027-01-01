@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include "../helpers/TempRepoFixture.h"
+#include "TempRepoFixture.h"
 #include "gitlite/workdir/WorkDir.h"
 
 namespace fs = std::filesystem;
@@ -112,11 +112,11 @@ TEST_CASE("listFiles walks folders recursively in sorted order", "[workdir][list
     }
 }
 
-TEST_CASE("listFiles ignores .minigit, empty folders and symlinks", "[workdir][list]") {
+TEST_CASE("listFiles ignores .gitlite, empty folders and symlinks", "[workdir][list]") {
     TempRepoFixture fx;
     fx.write("a.txt", "x");
-    fx.write(".minigit/objects/abc", "secret");
-    fx.write(".minigit/HEAD", "ref: refs/heads/main");
+    fx.write(".gitlite/objects/abc", "secret");
+    fx.write(".gitlite/HEAD", "ref: refs/heads/main");
     fx.mkdir("empty_dir");
     fx.mkdir("src/empty_inside");
     fx.write("src/b.txt", "y");
@@ -126,8 +126,8 @@ TEST_CASE("listFiles ignores .minigit, empty folders and symlinks", "[workdir][l
     WorkDir wd(fx.path());
 
     REQUIRE(wd.listFiles("") == std::vector<std::string>{"a.txt", "src/b.txt"});
-    REQUIRE(wd.listFiles(".minigit").empty());
-    REQUIRE(wd.listFiles(".minigit/objects").empty());
+    REQUIRE(wd.listFiles(".gitlite").empty());
+    REQUIRE(wd.listFiles(".gitlite/objects").empty());
     REQUIRE(wd.listFiles("empty_dir").empty());
 
     if (!ec) {
