@@ -4,6 +4,10 @@
 #include "gitlite/cli/CommandDispatcher.hpp"
 #include "gitlite/util/GitLiteError.hpp"
 
+static int notImplemented(const std::vector<std::string>&) {
+    throw GitLiteError("command not implemented yet");
+}
+
 int main(int argc, char* argv[]) {
     CommandDispatcher dispatcher;
 
@@ -12,9 +16,7 @@ int main(int argc, char* argv[]) {
         "log", "merge", "cherry-pick", "revert", "rebase", "stash", "bisect"};
 
     for (const std::string& name : commands) {
-        dispatcher.add(name, [name](const std::vector<std::string>&) -> int {
-            throw GitLiteError(name + ": not implemented yet");
-        });
+        dispatcher.add(name, notImplemented);
     }
 
     std::vector<std::string> input(argv + 1, argv + argc);
