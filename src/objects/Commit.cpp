@@ -7,7 +7,7 @@
 using namespace std;
 
 Commit::Commit(string tree, vector<string> parents,string author, int64_t time, string message)
-    : tree_(move(tree)), parents_(move(parents)),author_(move(author)), time_(time), message_(move(message)) {
+    : tree_(std::move(tree)), parents_(std::move(parents)),author_(std::move(author)), time_(time), message_(std::move(message)) {
 
     if (author_.find('\n') != string::npos)
         throw runtime_error("invalid author");
@@ -57,7 +57,7 @@ Commit Commit::deserialize(const string& raw) {
 
     istringstream header(raw.substr(0, split));
     string line;
-    
+
     while (getline(header, line)) {
         const auto space = line.find(' ');
         if (space == string::npos)

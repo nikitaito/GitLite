@@ -5,7 +5,7 @@
 
 using namespace std;
 
-Entry::Entry(string name, ObjectType type, string hash): name_(move(name)), type_(type), hash_(move(hash)) {
+Entry::Entry(string name, ObjectType type, string hash): name_(std::move(name)), type_(type), hash_(std::move(hash)) {
     
     if (name_.empty() || name_.find('\n') != string::npos)
         throw runtime_error("invalid file name");

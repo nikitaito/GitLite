@@ -7,7 +7,7 @@
 
 using namespace std;
 
-Tree::Tree(std::vector<Entry> entries) : entries_(move(entries)) {
+Tree::Tree(std::vector<Entry> entries) : entries_(std::move(entries)) {
     sort(entries_.begin(), entries_.end(),
               [](const Entry& a, const Entry& b) { return a.name() < b.name(); });
 }
@@ -43,5 +43,5 @@ Tree Tree::deserialize(const string& raw) {
                              type == "tree" ? ObjectType::Tree : ObjectType::Blob,
                              line.substr(first + 1, second - first - 1));
     }
-    return Tree(move(entries));
+    return Tree(std::move(entries));
 }
