@@ -51,3 +51,8 @@ string WorkDir::toRepoPath(const fs::path& input) const {
     return rel == "." ? string() : rel.generic_string();
 }
 
+bool WorkDir::exists(const string& repoPath) const {
+    const fs::path p = absolute(repoPath);
+    return isRegularFile(p) || isRealDirectory(p);
+}
+
