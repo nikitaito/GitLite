@@ -1,16 +1,16 @@
 #ifndef COMMAND_DISPATCHER_HPP
 #define COMMAND_DISPATCHER_HPP
 
-#include <functional>
+
 #include <map>
 #include <string>
 #include <vector>
 
 class CommandDispatcher {
 public:
-    using Handler = std::function<int(const std::vector<std::string>&)>;
+    using Handler = int (*)(const std::vector<std::string>&);
 
-    void add(const std::string&, const Handler&);
+    void add(const std::string&, Handler);
     int run(const std::vector<std::string>&) const;
 
 private:
