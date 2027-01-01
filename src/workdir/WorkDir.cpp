@@ -56,3 +56,7 @@ bool WorkDir::exists(const string& repoPath) const {
     return isRegularFile(p) || isRealDirectory(p);
 }
 
+bool WorkDir::isDirectory(const string& repoPath) const {
+    return isRealDirectory(absolute(repoPath));
+}
+
