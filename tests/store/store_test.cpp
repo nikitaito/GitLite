@@ -3,7 +3,7 @@
 #include <filesystem>
 
 #include "gitlite/store/RepoLocator.hpp"
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 static std::filesystem::path emptyFolder(const std::string& name) {
     std::filesystem::path path = std::filesystem::temp_directory_path() / ("gitlite_" + name);

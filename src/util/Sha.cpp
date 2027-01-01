@@ -1,4 +1,4 @@
-#include "gitlite/util/Sha.hpp"
+#include "gitlite/util/Sha.h"
 
 #include <openssl/sha.h>
 

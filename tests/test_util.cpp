@@ -2,9 +2,9 @@
 
 #include <cstdlib>
 
-#include "gitlite/util/Env.hpp"
-#include "gitlite/util/GitLiteError.hpp"
-#include "gitlite/util/Sha.hpp"
+#include "gitlite/util/Env.h"
+#include "gitlite/util/GitLiteError.h"
+#include "gitlite/util/Sha.h"
 
 static void setVariable(const char* name, const char* value) {
 #ifdef _WIN32

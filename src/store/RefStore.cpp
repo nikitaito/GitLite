@@ -3,7 +3,7 @@
 
 #include <algorithm>
 
-#include "gitlite/util/FileIO.hpp"
+#include "gitlite/util/FileIO.h"
 
 RefStore::RefStore(const std::filesystem::path& path) : directory(path) {}
 

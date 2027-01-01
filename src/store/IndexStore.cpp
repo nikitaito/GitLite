@@ -2,8 +2,8 @@
 
 #include <sstream>
 
-#include "gitlite/util/FileIO.hpp"
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/FileIO.h"
+#include "gitlite/util/GitLiteError.h"
 
 IndexStore::IndexStore(const std::filesystem::path& path) : file(path) {}
 

@@ -1,9 +1,9 @@
-#include "gitlite/util/Env.hpp"
+#include "gitlite/util/Env.h"
 
 #include <cstdlib>
 #include <ctime>
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 static const char* readVariable(const char* name, const char* specName) {
     const char* value = std::getenv(name);

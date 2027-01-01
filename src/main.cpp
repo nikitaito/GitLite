@@ -3,7 +3,7 @@
 
 #include "gitlite/cli/CommandDispatcher.hpp"
 #include "gitlite/cli/InitCommand.hpp"
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 static int notImplemented(const std::vector<std::string>&) {
     throw GitLiteError("command not implemented yet");

@@ -1,7 +1,7 @@
 #include "gitlite/store/ObjectStore.hpp"
 
-#include "gitlite/util/FileIO.hpp"
-#include "gitlite/util/Sha.hpp"
+#include "gitlite/util/FileIO.h"
+#include "gitlite/util/Sha.h"
 
 ObjectStore::ObjectStore(const std::filesystem::path& path) : directory(path) {}
 

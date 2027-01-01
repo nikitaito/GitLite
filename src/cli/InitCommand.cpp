@@ -3,7 +3,7 @@
 #include <iostream>
 
 #include "gitlite/store/Store.hpp"
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 int InitCommand::run(const std::vector<std::string>& args) {
     if (!args.empty()) {

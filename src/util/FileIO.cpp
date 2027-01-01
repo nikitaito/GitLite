@@ -1,10 +1,10 @@
-#include "gitlite/util/FileIO.hpp"
+#include "gitlite/util/FileIO.h"
 
 #include <fstream>
 #include <iterator>
 #include <system_error>
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 std::string FileIO::read(const std::filesystem::path& path) {
     std::ifstream file(path, std::ios::binary);

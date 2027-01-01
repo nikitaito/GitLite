@@ -1,6 +1,6 @@
 #include "gitlite/store/Store.hpp"
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 Store::Store(const std::filesystem::path& root)
     : layout(root),

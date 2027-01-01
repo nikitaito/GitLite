@@ -1,6 +1,6 @@
 #include "gitlite/store/RepoLocator.hpp"
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 Store RepoLocator::open(const std::filesystem::path& root) {
     Store store(root);

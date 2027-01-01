@@ -1,5 +1,5 @@
-#ifndef GITLITE_ERROR_HPP
-#define GITLITE_ERROR_HPP
+#ifndef GITLITE_ERROR_H
+#define GITLITE_ERROR_H
 
 #include <stdexcept>
 

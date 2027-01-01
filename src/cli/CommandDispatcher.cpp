@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 void CommandDispatcher::add(const std::string& name, Handler handler) {
     handlers[name] = handler;

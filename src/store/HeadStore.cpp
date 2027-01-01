@@ -1,7 +1,7 @@
 
 #include "gitlite/store/HeadStore.hpp"
 
-#include "gitlite/util/FileIO.hpp"
+#include "gitlite/util/FileIO.h"
 
 static const std::string prefix = "ref: refs/heads/";
 
