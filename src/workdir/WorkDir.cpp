@@ -60,3 +60,38 @@ bool WorkDir::isDirectory(const string& repoPath) const {
     return isRealDirectory(absolute(repoPath));
 }
 
+vector<string> WorkDir::listFiles(const string& repoPath) const {
+    vector<string> result;
+
+    const fs::path first = fs::path(repoPath).empty() ? fs::path() : *fs::path(repoPath).begin();
+    if (first == kInternalDir)
+        return result;
+
+    const fs::path start = absolute(repoPath);
+
+    if (isRegularFile(start)) {
+        result.push_back(repoPath);
+        return result;
+    }
+    if (!isRealDirectory(start))
+        return result;
+
+    fs::recursive_directory_iterator it(start), end;
+    for (; it != end; ++it) {
+        const fs::path& p = it->path();
+
+        if (p.filename() == kInternalDir && p.parent_path() == root_) {
+            it.disable_recursion_pending();
+            continue;
+        }
+        if (it->is_symlink())
+            continue;
+        if (!isRegularFile(p))
+            continue;
+
+        result.push_back(p.lexically_relative(root_).generic_string());
+    }
+
+    sort(result.begin(), result.end());
+    return result;
+}
