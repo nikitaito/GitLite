@@ -1,4 +1,4 @@
-#include "gitlite/store/ObjectStore.hpp"
+#include "gitlite/store/ObjectStore.h"
 
 #include "gitlite/util/FileIO.h"
 #include "gitlite/util/Sha.h"

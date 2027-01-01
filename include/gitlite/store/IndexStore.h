@@ -1,5 +1,5 @@
-#ifndef INDEX_STORE_HPP
-#define INDEX_STORE_HPP
+#ifndef INDEX_STORE_H
+#define INDEX_STORE_H
 
 #include <filesystem>
 #include <map>

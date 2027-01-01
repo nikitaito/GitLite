@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-#include "gitlite/store/RepoLocator.hpp"
+#include "gitlite/store/RepoLocator.h"
 #include "gitlite/util/GitLiteError.h"
 
 static std::filesystem::path emptyFolder(const std::string& name) {

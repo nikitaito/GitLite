@@ -1,4 +1,4 @@
-#include "gitlite/store/Store.hpp"
+#include "gitlite/store/Store.h"
 
 #include "gitlite/util/GitLiteError.h"
 

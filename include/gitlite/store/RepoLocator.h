@@ -1,9 +1,9 @@
-#ifndef REPO_LOCATOR_HPP
-#define REPO_LOCATOR_HPP
+#ifndef REPO_LOCATOR_H
+#define REPO_LOCATOR_H
 
 #include <filesystem>
 
-#include "gitlite/store/Store.hpp"
+#include "gitlite/store/Store.h"
 
 class RepoLocator {
 public:

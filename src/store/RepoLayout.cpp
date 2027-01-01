@@ -1,4 +1,4 @@
-#include "gitlite/store/RepoLayout.hpp"
+#include "gitlite/store/RepoLayout.h"
 
 RepoLayout::RepoLayout(const std::filesystem::path& rootPath) : root(rootPath) {}
 

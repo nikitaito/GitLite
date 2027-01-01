@@ -1,5 +1,5 @@
-#ifndef REF_STORE_HPP
-#define REF_STORE_HPP
+#ifndef REF_STORE_H
+#define REF_STORE_H
 
 #include <filesystem>
 #include <string>

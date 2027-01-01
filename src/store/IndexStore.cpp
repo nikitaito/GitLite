@@ -1,4 +1,4 @@
-#include "gitlite/store/IndexStore.hpp"
+#include "gitlite/store/IndexStore.h"
 
 #include <sstream>
 

@@ -1,5 +1,5 @@
 
-#include "gitlite/store/HeadStore.hpp"
+#include "gitlite/store/HeadStore.h"
 
 #include "gitlite/util/FileIO.h"
 

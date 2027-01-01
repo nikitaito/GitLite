@@ -1,5 +1,5 @@
 
-#include "gitlite/store/RefStore.hpp"
+#include "gitlite/store/RefStore.h"
 
 #include <algorithm>
 

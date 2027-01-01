@@ -1,5 +1,5 @@
-#ifndef REPO_LAYOUT_HPP
-#define REPO_LAYOUT_HPP
+#ifndef REPO_LAYOUT_H
+#define REPO_LAYOUT_H
 
 #include <filesystem>
 

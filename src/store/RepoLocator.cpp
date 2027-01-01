@@ -1,4 +1,4 @@
-#include "gitlite/store/RepoLocator.hpp"
+#include "gitlite/store/RepoLocator.h"
 
 #include "gitlite/util/GitLiteError.h"
 

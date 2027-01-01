@@ -1,5 +1,5 @@
-#ifndef OBJECT_STORE_HPP
-#define OBJECT_STORE_HPP
+#ifndef OBJECT_STORE_H
+#define OBJECT_STORE_H
 
 #include <filesystem>
 #include <string>

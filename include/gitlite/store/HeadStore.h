@@ -1,5 +1,5 @@
-#ifndef HEAD_STORE_HPP
-#define HEAD_STORE_HPP
+#ifndef HEAD_STORE_H
+#define HEAD_STORE_H
 
 #include <filesystem>
 #include <string>

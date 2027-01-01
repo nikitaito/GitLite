@@ -1,13 +1,13 @@
-#ifndef STORE_HPP
-#define STORE_HPP
+#ifndef STORE_H
+#define STORE_H
 
 #include <filesystem>
 
-#include "gitlite/store/HeadStore.hpp"
-#include "gitlite/store/IndexStore.hpp"
-#include "gitlite/store/ObjectStore.hpp"
-#include "gitlite/store/RefStore.hpp"
-#include "gitlite/store/RepoLayout.hpp"
+#include "gitlite/store/HeadStore.h"
+#include "gitlite/store/IndexStore.h"
+#include "gitlite/store/ObjectStore.h"
+#include "gitlite/store/RefStore.h"
+#include "gitlite/store/RepoLayout.h"
 
 class Store {
 public:
