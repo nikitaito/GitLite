@@ -95,3 +95,11 @@ vector<string> WorkDir::listFiles(const string& repoPath) const {
     sort(result.begin(), result.end());
     return result;
 }
+
+string WorkDir::readFile(const string& repoPath) const {
+    ifstream in(absolute(repoPath), ios::binary);
+    if (!in)
+        throw runtime_error("cannot read file: " + repoPath);
+
+    return string(istreambuf_iterator<char>(in), istreambuf_iterator<char>());
+}
