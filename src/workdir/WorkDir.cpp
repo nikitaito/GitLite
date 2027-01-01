@@ -25,3 +25,6 @@ bool isRealDirectory(const fs::path& p) {
 
 WorkDir::WorkDir(const fs::path& root) : root_(fs::weakly_canonical(fs::absolute(root))) {}
 
+const fs::path& WorkDir::root() const {
+    return root_;
+}
