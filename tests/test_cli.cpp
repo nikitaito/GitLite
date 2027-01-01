@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "gitlite/cli/Args.hpp"
-#include "gitlite/cli/CommandDispatcher.hpp"
+#include "gitlite/cli/Args.h"
+#include "gitlite/cli/CommandDispatcher.h"
 #include "gitlite/util/GitLiteError.h"
 
 TEST_CASE("Args splits the input") {

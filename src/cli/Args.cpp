@@ -1,4 +1,4 @@
-#include "gitlite/cli/Args.hpp"
+#include "gitlite/cli/Args.h"
 
 #include "gitlite/util/GitLiteError.h"
 

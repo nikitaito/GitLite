@@ -1,5 +1,5 @@
-#ifndef ARGS_HPP
-#define ARGS_HPP
+#ifndef ARGS_H
+#define ARGS_H
 
 #include <map>
 #include <set>

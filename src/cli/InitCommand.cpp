@@ -1,4 +1,4 @@
-#include "gitlite/cli/InitCommand.hpp"
+#include "gitlite/cli/InitCommand.h"
 
 #include <iostream>
 

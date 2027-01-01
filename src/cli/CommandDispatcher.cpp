@@ -1,4 +1,4 @@
-#include "gitlite/cli/CommandDispatcher.hpp"
+#include "gitlite/cli/CommandDispatcher.h"
 
 #include <iostream>
 

@@ -1,8 +1,8 @@
 #include <string>
 #include <vector>
 
-#include "gitlite/cli/CommandDispatcher.hpp"
-#include "gitlite/cli/InitCommand.hpp"
+#include "gitlite/cli/CommandDispatcher.h"
+#include "gitlite/cli/InitCommand.h"
 #include "gitlite/util/GitLiteError.h"
 
 static int notImplemented(const std::vector<std::string>&) {

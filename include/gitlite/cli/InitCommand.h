@@ -1,5 +1,5 @@
-#ifndef INIT_COMMAND_HPP
-#define INIT_COMMAND_HPP
+#ifndef INIT_COMMAND_H
+#define INIT_COMMAND_H
 
 #include <string>
 #include <vector>
