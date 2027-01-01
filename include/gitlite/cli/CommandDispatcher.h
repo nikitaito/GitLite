@@ -1,5 +1,5 @@
-#ifndef COMMAND_DISPATCHER_HPP
-#define COMMAND_DISPATCHER_HPP
+#ifndef COMMAND_DISPATCHER_H
+#define COMMAND_DISPATCHER_H
 
 
 #include <map>

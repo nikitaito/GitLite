@@ -1,6 +1,6 @@
-#include "gitlite/cli/Args.hpp"
+#include "gitlite/cli/Args.h"
 
-#include "gitlite/util/GitLiteError.hpp"
+#include "gitlite/util/GitLiteError.h"
 
 Args Args::parse(const std::vector<std::string>& input,
                  const std::set<std::string>& allowedFlags,
