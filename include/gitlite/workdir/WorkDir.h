@@ -1,12 +1,19 @@
-#ifndef GITLITE_WORKDIR_WORKDIR_H
-#define GITLITE_WORKDIR_WORKDIR_H
+#ifndef WORKDIR_H
+#define WORKDIR_H
 
 #include <filesystem>
 #include <string>
 #include <vector>
 
+namespace fs = std::filesystem ;
+
 class WorkDir {
-    
+    private:
+        fs::path root_;
+        fs::path absolute(const std::string& repoPath) const;
+
+    public:
+        explicit WorkDir(const fs::path& root);
 };
 
-#endif // GITLITE_WORKDIR_WORKDIR_H
+#endif // WORKDIR_H
