@@ -1,0 +1,25 @@
+#include "gitlite/workdir/WorkDir.h"
+
+#include <algorithm>
+#include <fstream>
+#include <iterator>
+#include <stdexcept>
+
+using namespace std;
+namespace fs = filesystem;
+
+
+const char* const kInternalDir = ".gitlite";
+
+bool isRegularFile(const fs::path& p) {
+    error_code ec;
+    const fs::file_status st = fs::symlink_status(p, ec);
+    return !ec && fs::is_regular_file(st);
+}
+
+bool isRealDirectory(const fs::path& p) {
+    error_code ec;
+    const fs::file_status st = fs::symlink_status(p, ec);
+    return !ec && fs::is_directory(st);
+}
+
