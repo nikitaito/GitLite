@@ -28,3 +28,8 @@ WorkDir::WorkDir(const fs::path& root) : root_(fs::weakly_canonical(fs::absolute
 const fs::path& WorkDir::root() const {
     return root_;
 }
+
+fs::path WorkDir::absolute(const string& repoPath) const {
+    return repoPath.empty() ? root_ : root_ / repoPath;
+}
+
