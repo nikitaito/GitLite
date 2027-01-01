@@ -16,6 +16,7 @@ class WorkDir {
         explicit WorkDir(const fs::path& root);
         const fs::path& root() const;
         std::string toRepoPath(const fs::path& input) const;
+        bool exists(const std::string& repoPath) const;
 
 };
 
