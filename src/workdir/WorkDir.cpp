@@ -33,3 +33,21 @@ fs::path WorkDir::absolute(const string& repoPath) const {
     return repoPath.empty() ? root_ : root_ / repoPath;
 }
 
+string WorkDir::toRepoPath(const fs::path& input) const {
+    if (input.empty())
+        throw runtime_error("empty path");
+
+    fs::path p = fs::absolute(input).lexically_normal();
+    if (!p.has_filename())
+        p = p.parent_path();   
+
+    if (p.has_parent_path())
+        p = fs::weakly_canonical(p.parent_path()) / p.filename();
+
+    const fs::path rel = p.lexically_relative(root_);
+    if (rel.empty() || *rel.begin() == "..")
+        throw runtime_error("path is outside the repository: " + input.string());
+
+    return rel == "." ? string() : rel.generic_string();
+}
+
